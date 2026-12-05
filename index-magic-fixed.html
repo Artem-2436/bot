@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b18">
+<title>𝕏ℂ𝕆ℝ𝕋𝔼𝕏 BotForge — Vinget</title>
+<style>
+:root{color-scheme:dark;--bg:#090b18;--panel:rgba(255,255,255,.075);--line:rgba(255,255,255,.13);--muted:#a8acc2;--text:#f7f7ff;--accent:#8b7bff;--good:#55d6a4;--danger:#ff718b;--radius:24px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 10% 0%,#28205b 0,transparent 38%),radial-gradient(ellipse at 100% 20%,#123b55 0,transparent 32%),linear-gradient(145deg,#080a16,#101326 60%,#090b18);background-attachment:fixed}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);border-radius:14px;padding:11px 15px;background:rgba(255,255,255,.09);transition:.2s}button:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}button.primary{background:linear-gradient(135deg,#8274ff,#5a8bff);border-color:transparent;box-shadow:0 8px 26px #6c63ff35}button.danger{color:#ff9eae;border-color:#ff718b55}button.small{padding:7px 10px;font-size:13px}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+input,textarea,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(7,9,22,.55);color:var(--text);outline:none}input:focus,textarea:focus,select:focus{border-color:#9c91ff;box-shadow:0 0 0 3px #8b7bff22}textarea{min-height:90px;resize:vertical}label{display:block;color:#d9daeb;font-size:13px;margin:0 0 7px;font-weight:650}.field{margin-bottom:15px}.muted{color:var(--muted)}.tiny{font-size:12px}.glass{background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 55px #0003,inset 0 1px #ffffff12;backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border-radius:var(--radius)}.wrap{width:min(1180px,calc(100% - 32px));margin:auto}.topbar{position:sticky;top:0;z-index:20;padding:14px 0;background:#0b0d1bcc;backdrop-filter:blur(22px);border-bottom:1px solid #ffffff12}.toprow{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.3px}.brandmark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(140deg,#8b7bff,#4aa9d8);font-size:21px;box-shadow:0 8px 28px #7770ff55}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}.top-actions{display:flex;gap:8px;align-items:center}.status{font-size:12px;color:var(--good);display:flex;align-items:center;gap:6px}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.hero{padding:48px 0 26px}.eyebrow{display:inline-flex;padding:7px 11px;border:1px solid #a69cff44;border-radius:99px;color:#c7c0ff;background:#8878ff17;font-size:12px;letter-spacing:1px}.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.02;letter-spacing:-2px;margin:18px 0 12px}.gradient{background:linear-gradient(100deg,#c8c0ff,#77d7ff 55%,#a7f3d0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:680px;color:var(--muted);line-height:1.65;margin:0}.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.stat{padding:13px 17px;min-width:120px}.stat b{font-size:22px;display:block}.stat span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:8px;padding:7px;overflow:auto;margin:18px 0 22px}.tab{white-space:nowrap;border:0;background:transparent;color:var(--muted)}.tab.active{background:#ffffff16;color:white;box-shadow:inset 0 0 0 1px #ffffff12}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:24px 0 16px}.section-head h2{margin:0;font-size:24px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar .search{flex:1;min-width:200px}.toolbar select{width:auto;min-width:150px}.bot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:15px}.bot-card{padding:18px;position:relative;overflow:hidden}.bot-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--bot-color,#8b7bff)}.bot-avatar{width:58px;height:58px;display:grid;place-items:center;font-size:30px;border-radius:19px;background:linear-gradient(140deg,var(--bot-color,#8b7bff),#ffffff22);box-shadow:inset 0 1px #ffffff55}.bot-card h3{margin:13px 0 3px}.handle{font-size:12px;color:#b9b5ff}.desc{font-size:13px;color:var(--muted);line-height:1.5;min-height:40px;margin:11px 0}.card-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;margin:12px 0}.card-actions{display:flex;gap:8px}.card-actions button{flex:1}
+.panel{padding:22px}.magic-builder{padding:19px;margin:0 0 25px;background:linear-gradient(135deg,rgba(139,123,255,.15),rgba(90,180,220,.07)),rgba(255,255,255,.055);border-color:#b5aaff35}.magic-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.magic-heading h3{margin:7px 0 5px;font-size:19px}.magic-heading p{margin:0 0 15px}.magic-kicker{font-size:10px;letter-spacing:1.8px;color:#c9c1ff;font-weight:800}.magic-sparkle{font-size:30px;filter:drop-shadow(0 0 12px #a69aff88)}.magic-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.magic-actions button{min-width:190px}.magic-actions button.is-loading:before{content:"";display:inline-block;width:13px;height:13px;margin-right:9px;vertical-align:-2px;border:2px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:magic-spin .75s linear infinite}@keyframes magic-spin{to{transform:rotate(360deg)}}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.span2{grid-column:1/-1}.emoji-row{display:flex;gap:7px;flex-wrap:wrap}.emoji-choice{font-size:22px;padding:8px 10px}.emoji-choice.selected{outline:2px solid #a69aff;background:#8274ff33}.color-row{display:flex;align-items:center;gap:10px}.color-row input[type=color]{width:55px;height:42px;padding:3px}.switchrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#ffffff08}.switch{appearance:none;width:48px;height:27px;border-radius:30px;background:#555b70;position:relative;cursor:pointer;flex:none}.switch:checked{background:#766aff}.switch:after{content:"";position:absolute;width:21px;height:21px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}.switch:checked:after{left:24px}.command-card{padding:16px;margin:12px 0;border:1px solid var(--line);border-radius:18px;background:#ffffff06}.command-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.inline-editor{padding:12px;border-radius:14px;background:#0002;border:1px solid #ffffff12;margin-top:10px}.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.empty{padding:45px 20px;text-align:center;color:var(--muted)}.empty b{display:block;font-size:36px;margin-bottom:10px}
+.chat-shell{max-width:850px;margin:22px auto 50px;overflow:hidden;min-height:75vh;display:flex;flex-direction:column;background:rgba(14,17,34,.8)}.chat-head{padding:17px 20px;display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,var(--chat-color,#766aff),#3b83ad);border-bottom:1px solid #ffffff22}.chat-head .bot-avatar{width:46px;height:46px;background:#ffffff22}.chat-title{flex:1;min-width:0}.chat-title b{display:block}.chat-title span{font-size:12px;color:#ffffffbb}.chat-body{padding:20px;flex:1;min-height:340px;max-height:58vh;overflow:auto;display:flex;flex-direction:column;gap:12px}.bubble{max-width:min(82%,600px);padding:13px 15px;border-radius:18px;background:#ffffff12;border:1px solid #ffffff10;line-height:1.5;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.user{align-self:flex-end;background:linear-gradient(130deg,#7166dc,#477db4);border:0}.bubble.bot{align-self:flex-start;border-bottom-left-radius:5px}.bubble.user{border-bottom-right-radius:5px}.bubble small{display:block;color:#ffffff88;font-size:10px;margin-top:6px}.quickbar{padding:0 18px 12px;display:flex;gap:7px;flex-wrap:wrap}.quickbar button{font-size:12px;padding:8px 11px}.reply-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.reply-actions button{font-size:12px;padding:8px 10px;background:#ffffff16}.chat-compose{display:flex;gap:9px;padding:14px;border-top:1px solid var(--line);background:#ffffff06}.chat-compose input{flex:1}.chat-footer{padding:0 18px 15px;text-align:center;font-size:10px;color:#81869e}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:100;padding:12px 18px;border-radius:14px;background:#242943;border:1px solid #ffffff22;box-shadow:0 12px 35px #0008;transition:.25s;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}.modal-back{position:fixed;inset:0;background:#03040bcc;z-index:50;display:grid;place-items:center;padding:18px}.modal{width:min(440px,100%);padding:23px}.modal h3{margin-top:0}.hidden{display:none!important}.loading{text-align:center;padding:45px;color:var(--muted)}.footer{padding:35px 0 50px;text-align:center;color:#777e98;font-size:11px}
+@media(max-width:680px){.wrap{width:min(100% - 22px,1180px)}.hero{padding-top:32px}.toprow{align-items:flex-start}.top-actions .status{display:none}.brand{font-size:13px}.form-grid{grid-template-columns:1fr}.span2{grid-column:auto}.panel{padding:16px}.section-head{align-items:flex-start;flex-direction:column}.chat-shell{margin:12px 0 25px;border-radius:19px;min-height:82vh}.chat-body{padding:14px}.chat-head{padding:13px}.top-actions button{padding:9px}.action-grid{grid-template-columns:1fr}.stats{gap:7px}.stat{min-width:95px;padding:10px 12px}}
+</style>
+<!-- Supabase и Cloudflare Workers AI: настройки проекта Vinget -->
+<script>
+const SUPABASE_URL = "https://epklfzbvlqzarptpwsdn.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_aa5ojwVrZ7pfLE0ec0DV5w_p3Zk2fcn";
+const AI_WORKER_URL = "https://vinget-ai.artem-ovsyankin33.workers.dev/";
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+</head>
+<body>
+<header class="topbar"><div class="wrap toprow">
+  <div class="brand"><div class="brandmark">𝕏</div><div>𝕏ℂ𝕆ℝ𝕋𝔼𝕏 BotForge<small>VINGET · BOT PLATFORM</small></div></div>
+  <div class="top-actions"><span class="status" id="dbStatus">Проверка подключения</span><button class="small" id="homeBtn">⌂ Главная</button></div>
+</div></header>
+<main class="wrap" id="app">
+  <section id="homeView">
+    <div class="hero"><span class="eyebrow">✦ NO-CODE BOT CREATOR</span><h1>Твоя идея.<br><span class="gradient">Твой интерактивный бот.</span></h1><p>Создавай собственных веб-ботов без программирования. Настраивай команды, кнопки, мини-игры и подключай ИИ — всё в одном месте.</p>
+      <div class="stats"><div class="glass stat"><b id="totalBots">—</b><span>ботов в каталоге</span></div><div class="glass stat"><b id="totalRuns">—</b><span>всего запусков</span></div><div class="glass stat"><b>∞</b><span>идей и сценариев</span></div></div>
+    </div>
+    <nav class="tabs glass"><button class="tab active" data-tab="catalog">🤖 Каталог ботов</button><button class="tab" data-tab="builder">✨ Создать своего бота</button></nav>
+    <section id="catalogTab">
+      <div class="section-head"><div><h2>Bot Store</h2><p>Открывай ботов сообщества и пробуй их сценарии</p></div><button class="primary" id="createBtn">＋ Создать бота</button></div>
+      <div class="toolbar"><input class="search" id="searchBots" placeholder="⌕ Поиск по названию или @username"><select id="sortBots"><option value="popular">Популярные</option><option value="new">Новые</option></select></div>
+      <div id="botGrid" class="bot-grid"><div class="loading">Загружаем каталог…</div></div>
+    </section>
+    <section id="builderTab" class="hidden">
+      <div class="section-head"><div><h2 id="builderHeading">✨ Конструктор бота</h2><p>Заполни профиль и собери интерактивный сценарий</p></div><button id="editExistingBtn">🔐 Редактировать моего бота</button></div>
+      <form id="botForm" class="glass panel">
+        <section class="magic-builder glass" aria-labelledby="magicBuilderTitle">
+          <div class="magic-heading"><div><span class="magic-kicker">🪄 MAGIC AI BUILDER</span><h3 id="magicBuilderTitle">🪄 Сгенерировать бота по описанию (ИИ)</h3><p class="hint">Опиши идею — нейросеть заполнит профиль, команды и inline-кнопки конструктора</p></div><span class="magic-sparkle" aria-hidden="true">✨</span></div>
+          <div class="field"><label for="magicDescription">Что должен делать твой бот?</label><textarea id="magicDescription" rows="3" placeholder="Например: Бот-гид по фильмам про космос с 3 командами и мини-викториной"></textarea></div>
+          <div class="magic-actions"><button type="button" class="primary" id="magicGenerateBtn">✨ Заполнить все поля</button><span class="hint" id="magicStatus" role="status" aria-live="polite"></span></div>
+        </section>
+        <div class="section-head"><div><h3>01 · Базовый профиль</h3><p>Как бот будет выглядеть в каталоге и чате</p></div></div>
+        <div class="form-grid">
+          <div class="field"><label for="botName">Название бота *</label><input id="botName" maxlength="60" required placeholder="Например, Astro Guide"></div>
+          <div class="field"><label for="botUsername">Уникальный username *</label><input id="botUsername" maxlength="30" required pattern="[A-Za-z0-9_]{3,30}" placeholder="astro_guide"><div class="hint">Латиница, цифры и _. В ссылке будет @username.</div></div>
+          <div class="field span2"><label>Эмодзи-аватар</label><div class="emoji-row" id="emojiChoices"></div></div>
+          <div class="field"><label>Цвет шапки / градиента</label><div class="color-row"><input type="color" id="botColor" value="#7867ff"><span class="hint">Выбери фирменный цвет</span></div></div>
+          <div class="field"><label for="botDescription">Короткое описание</label><input id="botDescription" maxlength="180" placeholder="Чем полезен этот бот?"></div>
+          <div class="field span2"><label for="startMessage">Приветственное сообщение /start</label><textarea id="startMessage" maxlength="3000">Привет! Рад тебя видеть 👋 Выбери действие в меню ниже.</textarea></div>
+        </div>
+        <div class="section-head"><div><h3>02 · Команды и inline-сценарии</h3><p>Создавай правила, на которые бот будет отвечать</p></div><button type="button" class="primary small" id="addCommandBtn">＋ Добавить команду или кнопку</button></div>
+        <div id="commandsEditor"></div>
+        <div class="hint">Переменные в ответах: <code>{user_name}</code> и <code>{random_1_100}</code>. Поддерживаются команды (/help), текст кнопки и ключевые слова.</div>
+        <div class="section-head"><div><h3>03 · ИИ-мозг</h3><p>Необязательный режим свободного диалога через Cloudflare Workers AI</p></div></div>
+        <div class="switchrow"><div><b>🧠 Включить ИИ-режим (Cloudflare AI)</b><div class="hint">Сначала проверяются твои команды, затем ИИ отвечает на свободные вопросы.</div></div><input class="switch" type="checkbox" id="aiEnabled"></div>
+        <div id="aiFields" class="field hidden" style="margin-top:14px"><label for="aiPrompt">Системная инструкция (характер и роль бота)</label><textarea id="aiPrompt" placeholder="Ты бортовой ИИ космического корабля. Отвечай с юмором, кратко и дружелюбно."></textarea></div>
+        <div class="section-head"><div><h3>04 · PIN-код владельца</h3><p>Используется для последующего редактирования бота</p></div></div>
+        <div class="field"><label for="ownerPin">Секретный PIN-код *</label><input id="ownerPin" type="password" minlength="4" maxlength="64" required autocomplete="new-password" placeholder="Придумай PIN (минимум 4 символа)"></div>
+        <div class="form-actions"><button class="primary" type="submit" id="saveBotBtn">🚀 Опубликовать бота</button><button type="button" id="resetFormBtn">Очистить форму</button><span class="hint" id="formStatus"></span></div>
+      </form>
+    </section>
+  </section>
+  <section id="directView" class="hidden">
+    <div class="chat-shell glass">
+      <div class="chat-head" id="directHeader"><div class="bot-avatar" id="directAvatar">🤖</div><div class="chat-title"><b id="directName">Bot</b><span id="directHandle">@bot</span></div><button class="small" id="copyBotLink">🔗 Скопировать ссылку на бота</button></div>
+      <div class="chat-body" id="chatMessages"></div><div class="quickbar" id="quickButtons"></div>
+      <form class="chat-compose" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Напишите сообщение или команду…"><button class="primary" type="submit">➤</button></form>
+      <div class="chat-footer">BotForge by Vinget · интерактивный веб-бот</div>
+    </div>
+    <div style="text-align:center;margin-bottom:30px"><button id="backToStore">← Все боты и конструктор</button></div>
+  </section>
+</main>
+<footer class="wrap footer">𝕏ℂ𝕆ℝ𝕋𝔼𝕏 BotForge · Vinget · Built for ideas that move</footer>
+<div class="toast" id="toast"></div>
+<div class="modal-back hidden" id="pinModal"><div class="modal glass"><h3>🔐 Редактирование бота</h3><p class="muted">Введи username и PIN-код владельца.</p><div class="field"><label for="editUsername">Username бота</label><input id="editUsername" placeholder="my_bot"></div><div class="field"><label for="editPin">PIN-код</label><input id="editPin" type="password" placeholder="Секретный PIN"></div><div class="form-actions"><button class="primary" id="verifyPin">Продолжить</button><button id="closePin">Отмена</button></div></div></div>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const EMOJIS = ['🤖','🚀','🧠','🐱','🦊','👾','🪐','🌙','💎','⚡','🎮','🦄','🐼','🦉','🔥','🌈','🧙','🛰️'];
+let supabase = null, bots = [], selectedEmoji = '🤖', commands = [], editingBot = null, activeBot = null, userName = 'Гость';
+const configured = !SUPABASE_URL.includes('YOUR-PROJECT') && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE');
+if (configured && window.supabase) {
+  supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  $('#dbStatus').textContent = 'Supabase подключён';
+} else {
+  $('#dbStatus').textContent = 'Нужна настройка Supabase';
+  $('#dbStatus').style.color = '#ffd27a';
+}
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2800)}
+function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeColor(c){return /^#[0-9a-f]{6}$/i.test(c||'')?c:'#7867ff'}
+function normalizeUsername(s){return s.trim().replace(/^@/,'').toLowerCase()}
+function showTab(tab){$('#catalogTab').classList.toggle('hidden',tab!=='catalog');$('#builderTab').classList.toggle('hidden',tab!=='builder');$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));}
+function goHome(tab='catalog'){history.pushState({},'',location.pathname+location.search.replace(/([?&])bot=[^&]*/,'').replace(/[?&]$/,'') );$('#homeView').classList.remove('hidden');$('#directView').classList.add('hidden');showTab(tab);window.scrollTo(0,0)}
+function updateStats(){ $('#totalBots').textContent=bots.length;$('#totalRuns').textContent=bots.reduce((n,b)=>n+(Number(b.runs_count)||0),0).toLocaleString('ru-RU');}
+async function loadBots(){
+ if(!supabase){bots=JSON.parse(localStorage.getItem('xb_demo_bots')||'[]');renderBots();updateStats();return}
+ const {data,error}=await supabase.from('xb_bots').select('*').order('runs_count',{ascending:false});
+ if(error){console.error(error);toast('Не удалось загрузить каталог: '+error.message);bots=[]}
+ else bots=data||[];
+ renderBots();updateStats();
+}
+function renderBots(){
+ const q=$('#searchBots').value.trim().toLowerCase(),sort=$('#sortBots').value;
+ let list=bots.filter(b=>(b.name+' '+b.username+' '+(b.description||'')).toLowerCase().includes(q));
+ list.sort(sort==='new'?(a,b)=>new Date(b.created_at)-new Date(a.created_at):(a,b)=>(b.runs_count||0)-(a.runs_count||0));
+ $('#botGrid').innerHTML=list.length?list.map(b=>`<article class="glass bot-card" style="--bot-color:${safeColor(b.theme_color)}"><div class="bot-avatar">${escapeHtml(b.avatar||'🤖')}</div><h3>${escapeHtml(b.name)}</h3><div class="handle">@${escapeHtml(b.username)}</div><p class="desc">${escapeHtml(b.description||'Авторский интерактивный бот')}</p><div class="card-meta"><span>▶ ${(Number(b.runs_count)||0).toLocaleString('ru-RU')} запусков</span><span>✦ ${b.ai_enabled?'AI':'Classic'}</span></div><div class="card-actions"><button class="primary" data-open="${escapeHtml(b.username)}">Открыть бота</button></div></article>`).join(''):'<div class="glass empty" style="grid-column:1/-1"><b>🤖</b>Пока здесь пусто. Создай первого бота!</div>';
+ $$('[data-open]').forEach(btn=>btn.addEventListener('click',()=>openBot(btn.dataset.open)));
+}
+function renderEmoji(){ $('#emojiChoices').innerHTML=EMOJIS.map(e=>`<button type="button" class="emoji-choice ${e===selectedEmoji?'selected':''}" data-emoji="${e}">${e}</button>`).join('');$$('[data-emoji]').forEach(b=>b.onclick=()=>{selectedEmoji=b.dataset.emoji;renderEmoji()})}
+function blankCommand(){return {trigger:'',response:'',show_menu:false,buttons:[]}}
+function addCommand(data=blankCommand()){
+ const idx=commands.length;commands.push({...blankCommand(),...data,buttons:(data.buttons||[]).map(b=>({...b}))});renderCommands();
+}
+function renderCommands(){
+ $('#commandsEditor').innerHTML=commands.map((c,i)=>`<div class="command-card" data-command="${i}"><div class="command-head"><b>Сценарий #${i+1}</b><button type="button" class="danger small" data-remove-command="${i}">Удалить</button></div><div class="form-grid"><div class="field"><label>Триггер / команда</label><input data-cfield="trigger" value="${escapeHtml(c.trigger)}" placeholder="/help или Привет"></div><div class="field"><label>Ответ бота</label><textarea data-cfield="response" placeholder="Текст ответа…">${escapeHtml(c.response)}</textarea></div></div><label class="switchrow"><span>Показывать в главном меню быстрых кнопок</span><input class="switch" type="checkbox" data-cfield="show_menu" ${c.show_menu?'checked':''}></label><div class="inline-editor"><div class="command-head"><b>Inline-кнопки под ответом</b><button type="button" class="small" data-add-button="${i}">＋ Кнопка</button></div>${c.buttons.map((b,j)=>`<div class="action-grid" style="margin:8px 0" data-action="${j}"><input data-bfield="label" value="${escapeHtml(b.label||'')}" placeholder="Название кнопки"><select data-bfield="type"><option value="trigger" ${b.type==='trigger'?'selected':''}>Отправить триггер</option><option value="url" ${b.type==='url'?'selected':''}>Открыть ссылку</option><option value="dice" ${b.type==='dice'?'selected':''}>🎲 Кубик 1–6</option><option value="fact" ${b.type==='fact'?'selected':''}>Случайный факт</option></select><input data-bfield="value" value="${escapeHtml(b.value||'')}" placeholder="${b.type==='url'?'https://…':b.type==='fact'?'Факт 1 | Факт 2':'Триггер, например /help'}"><button type="button" class="danger small" data-remove-button="${i},${j}">✕</button></div>`).join('')||'<div class="hint">Кнопок пока нет</div>'}</div></div>`).join('');
+ $$('#commandsEditor [data-command]').forEach(card=>{const i=+card.dataset.command;card.querySelectorAll('[data-cfield]').forEach(el=>el.addEventListener('input',()=>{commands[i][el.dataset.cfield]=el.type==='checkbox'?el.checked:el.value}));card.querySelectorAll('[data-bfield]').forEach(el=>el.addEventListener('input',()=>{const j=+el.closest('[data-action]').dataset.action;commands[i].buttons[j][el.dataset.bfield]=el.value}));card.querySelectorAll('[data-bfield="type"]').forEach(el=>el.addEventListener('change',()=>{const j=+el.closest('[data-action]').dataset.action;commands[i].buttons[j].type=el.value}));});
+ $$('[data-remove-command]').forEach(b=>b.onclick=()=>{commands.splice(+b.dataset.removeCommand,1);renderCommands()});
+ $$('[data-add-button]').forEach(b=>b.onclick=()=>{commands[+b.dataset.addButton].buttons.push({label:'Новая кнопка',type:'trigger',value:''});renderCommands()});
+ $$('[data-remove-button]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.removeButton.split(',').map(Number);commands[i].buttons.splice(j,1);renderCommands()});
+}
+function resetBuilder(){
+ editingBot=null;$('#botForm').reset();$('#botColor').value='#7867ff';$('#startMessage').value='Привет! Рад тебя видеть 👋 Выбери действие в меню ниже.';$('#aiFields').classList.add('hidden');$('#builderHeading').textContent='✨ Конструктор бота';$('#saveBotBtn').textContent='🚀 Опубликовать бота';selectedEmoji='🤖';commands=[];addCommand({trigger:'/help',response:'Вот что я умею! Выбери команду в меню 👇',show_menu:true,buttons:[{label:'Приветствие',type:'trigger',value:'/start'}]});renderEmoji();$('#formStatus').textContent='';
+}
+function fillBuilder(b,pin){
+ editingBot={...b,owner_pin:pin};$('#botName').value=b.name||'';$('#botUsername').value=b.username||'';$('#botDescription').value=b.description||'';$('#botColor').value=safeColor(b.theme_color);$('#startMessage').value=b.start_message||'';$('#aiEnabled').checked=!!b.ai_enabled;$('#aiPrompt').value=b.ai_prompt||'';$('#aiFields').classList.toggle('hidden',!b.ai_enabled);$('#ownerPin').value=pin;selectedEmoji=b.avatar||'🤖';commands=Array.isArray(b.commands_json)?b.commands_json:[];renderEmoji();renderCommands();$('#builderHeading').textContent='✏️ Редактирование @'+b.username;$('#saveBotBtn').textContent='💾 Сохранить изменения';showTab('builder');}
+async function saveBot(ev){
+ ev.preventDefault();const username=normalizeUsername($('#botUsername').value);
+ if(!/^[a-z0-9_]{3,30}$/.test(username)){toast('Username: 3–30 символов, латиница, цифры и _');return}
+ const pin=$('#ownerPin').value;if(pin.length<4){toast('PIN должен содержать минимум 4 символа');return}
+ const payload={username,name:$('#botName').value.trim(),avatar:selectedEmoji,theme_color:safeColor($('#botColor').value),description:$('#botDescription').value.trim(),start_message:$('#startMessage').value.trim(),commands_json:commands,ai_enabled:$('#aiEnabled').checked,ai_prompt:$('#aiPrompt').value.trim(),owner_pin:pin};
+ if(!payload.name){toast('Укажи название бота');return}
+ $('#saveBotBtn').disabled=true;$('#formStatus').textContent='Сохраняем…';
+ try{
+  if(supabase){
+   let result;
+   if(editingBot) result=await supabase.from('xb_bots').update(payload).eq('id',editingBot.id).eq('owner_pin',editingBot.owner_pin).select().single();
+   else result=await supabase.from('xb_bots').insert(payload).select().single();
+   if(result.error)throw result.error;
+  }else{
+   if(!editingBot&&bots.some(b=>b.username===username))throw new Error('Этот username уже занят');
+   const old=editingBot?bots.find(b=>b.id===editingBot.id):null;
+   if(editingBot&&!old)throw new Error('Бот не найден в демо-хранилище');
+   if(bots.some(b=>b.username===username&&(!editingBot||b.id!==editingBot.id)))throw new Error('Этот username уже занят');
+   const record={...payload,id:editingBot?.id||crypto.randomUUID(),runs_count:old?.runs_count||0,created_at:old?.created_at||new Date().toISOString()};
+   bots=editingBot?bots.map(b=>b.id===record.id?record:b):[record,...bots];localStorage.setItem('xb_demo_bots',JSON.stringify(bots));
+  }
+  toast(editingBot?'Бот успешно обновлён!':'Бот опубликован!');await loadBots();const saved=bots.find(b=>b.username===username);if(saved)openBot(username);else goHome('catalog');
+ }catch(e){console.error(e);toast('Ошибка сохранения: '+(e.message||'неизвестная ошибка'))}
+ finally{$('#saveBotBtn').disabled=false;$('#formStatus').textContent='';}
+}
+async function openBot(username){
+ username=normalizeUsername(username);let bot;
+ if(supabase){const {data,error}=await supabase.from('xb_bots').select('*').eq('username',username).maybeSingle();if(error){toast('Ошибка загрузки бота');return}bot=data}
+ else bot=bots.find(b=>b.username===username);
+ if(!bot){toast('Бот @'+username+' не найден');return}
+ activeBot=bot;
+ if(supabase){const {data,error}=await supabase.from('xb_bots').update({runs_count:(Number(bot.runs_count)||0)+1}).eq('id',bot.id).select().single();if(!error)activeBot=data||{...bot,runs_count:(bot.runs_count||0)+1}}
+ else{activeBot={...bot,runs_count:(bot.runs_count||0)+1};bots=bots.map(b=>b.id===bot.id?activeBot:b);localStorage.setItem('xb_demo_bots',JSON.stringify(bots))}
+ $('#homeView').classList.add('hidden');$('#directView').classList.remove('hidden');$('#directAvatar').textContent=activeBot.avatar||'🤖';$('#directName').textContent=activeBot.name;$('#directHandle').textContent='@'+activeBot.username+' · '+(activeBot.description||'BotForge bot');$('#directHeader').style.setProperty('--chat-color',safeColor(activeBot.theme_color));$('#chatMessages').innerHTML='';renderQuickButtons();window.scrollTo(0,0);sendBotMessage(activeBot.start_message||'Привет!',true);updateStats();
+ const url=new URL(location.href);url.searchParams.set('bot',activeBot.username);url.hash='';history.pushState({},'',url);
+}
+function renderQuickButtons(){
+ const quick=[];(activeBot.commands_json||[]).forEach(c=>{if(c.show_menu&&c.trigger)quick.push(c.trigger)});
+ $('#quickButtons').innerHTML=quick.map(t=>`<button data-quick="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join('');$$('[data-quick]').forEach(b=>b.onclick=()=>handleUserText(b.dataset.quick));
+}
+function appendBubble(text,who='bot',buttons=[]){
+ const el=document.createElement('div');el.className='bubble '+who;const body=document.createElement('div');body.textContent=text;el.append(body);
+ if(who==='bot'&&buttons.length){const actions=document.createElement('div');actions.className='reply-actions';buttons.forEach((b)=>{const btn=document.createElement('button');btn.textContent=b.label||'Открыть';btn.onclick=()=>runInlineAction(b);actions.append(btn)});el.append(actions)}
+ const time=document.createElement('small');time.textContent=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});el.append(time);$('#chatMessages').append(el);$('#chatMessages').scrollTop=$('#chatMessages').scrollHeight;
+}
+function interpolate(text){return String(text||'').replaceAll('{user_name}',userName).replaceAll('{random_1_100}',String(Math.floor(Math.random()*100)+1))}
+function sendBotMessage(text,withButtons=false){
+ let c=(activeBot.commands_json||[]).find(x=>x.trigger.toLowerCase()==='/start');
+ appendBubble(interpolate(text),'bot',withButtons&&c?c.buttons||[]:[]);
+}
+function findCommand(text){const t=text.trim().toLowerCase();return (activeBot.commands_json||[]).find(c=>String(c.trigger||'').trim().toLowerCase()===t)|| (activeBot.commands_json||[]).find(c=>{const trigger=String(c.trigger||'').toLowerCase();return trigger.length>2&&!trigger.startsWith('/')&&t.includes(trigger)})}
+function runInlineAction(b){
+ if(b.type==='url'){if(/^https?:\/\//i.test(b.value||''))window.open(b.value,'_blank','noopener,noreferrer');else toast('Укажи корректную ссылку https://');}
+ else if(b.type==='dice')appendBubble('🎲 Выпало: '+(Math.floor(Math.random()*6)+1),'bot');
+ else if(b.type==='fact'){const facts=String(b.value||'').split('|').map(x=>x.trim()).filter(Boolean);appendBubble(facts.length?facts[Math.floor(Math.random()*facts.length)]:'Добавь факты через символ |','bot')}
+ else if(b.type==='trigger')handleUserText(b.value||'');
+}
+async function askMyAI(systemPrompt, userMessage){
+  const response = await fetch(AI_WORKER_URL, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({
+      systemPrompt: systemPrompt || 'Ты дружелюбный помощник.',
+      message: userMessage
+    })
+  });
+  let data = {};
+  try { data = await response.json(); } catch(e) {}
+  if(!response.ok) throw new Error(data.error || `Ошибка ИИ (${response.status})`);
+  if(!data.text) throw new Error('ИИ вернул пустой ответ.');
+  return data.text;
+}
+const MAGIC_BUILDER_PROMPT = `Ты — генератор конфигураций для конструктора веб-ботов BotForge.
+Создай полноценного бота по описанию пользователя. Верни ТОЛЬКО один валидный JSON-объект: без Markdown-разметки и без пояснений.
+Строго используй эту структуру и именно эти имена полей:
+{
+  "name": "Название",
+  "username": "latin_username_123",
+  "avatar": "🤖",
+  "theme_color": "#8274FF",
+  "description": "Одно короткое предложение",
+  "start_message": "Приветствие с {user_name}",
+  "ai_enabled": true,
+  "ai_prompt": "Подробная инструкция роли и характера бота",
+  "commands": [
+    {
+      "trigger": "/help",
+      "reply": "Ответ команды",
+      "show_in_menu": true,
+      "buttons": [
+        {"label": "Начать", "action": "trigger", "value": "/start"}
+      ]
+    }
+  ]
+}
+Создай ровно 4 полезные и тематические команды, включая /help, с осмысленными ответами и кнопками. В каждой команде добавь 1–2 кнопки.
+Для кнопок action допускаются только trigger, url, dice, fact. Для trigger value должен быть другой существующий trigger из commands; для url value — полный https:// URL; для dice и fact value — подходящее значение.
+username: только a-z, 0-9 и _, длина 3–30. theme_color: строго #RRGGBB. Все текстовые поля непустые. Не добавляй никаких полей сверх указанной структуры. JSON должен быть компактным, но полностью валидным.`;
+function parseMagicBotJSON(raw){
+ let cleaned=String(raw||'').trim();
+ cleaned=cleaned.replace(/^\uFEFF/,'').replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/i,'').trim();
+ const first=cleaned.indexOf('{');
+ if(first<0)throw new Error('В ответе нет JSON-объекта');
+ let depth=0,inString=false,escaped=false,last=-1;
+ for(let i=first;i<cleaned.length;i++){
+  const ch=cleaned[i];
+  if(inString){if(escaped){escaped=false;continue}if(ch==='\\'){escaped=true;continue}if(ch==='"')inString=false;continue}
+  if(ch==='"'){inString=true;continue}
+  if(ch==='{')depth++;
+  if(ch==='}'){depth--;if(depth===0){last=i;break}}
+ }
+ if(last<0)throw new Error('JSON-объект обрезан или не закрыт');
+ let data;
+ try{data=JSON.parse(cleaned.slice(first,last+1))}catch(e){throw new Error('JSON синтаксически некорректен')}
+ if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Ожидался JSON-объект');
+ const pick=(...values)=>values.find(v=>typeof v==='string'&&v.trim())||'';
+ const name=pick(data.name,data.bot_name,data.title)||'Новый бот';
+ const usernameRaw=pick(data.username,data.bot_username,data.handle,name.toLowerCase().replace(/[^a-z0-9]+/g,'_'));
+ let username=usernameRaw.toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,30);
+ if(username.length<3)username=('bot_'+Date.now().toString().slice(-6)).slice(0,30);
+ let color=pick(data.theme_color,data.color,data.color_hex)||'#8274FF';
+ if(!/^#[0-9a-f]{6}$/i.test(color))color='#8274FF';
+ const rawCommands=Array.isArray(data.commands)?data.commands:(Array.isArray(data.commands_json)?data.commands_json:[]);
+ if(!rawCommands.length)throw new Error('В ответе нет команд');
+ const normalizedCommands=rawCommands.slice(0,8).map((c,i)=>{
+  if(!c||typeof c!=='object')return null;
+  const trigger=pick(c.trigger,c.command,c.command_name)||('/command'+(i+1));
+  const response=pick(c.reply,c.response,c.text,c.description)||'Попробуй эту команду ещё раз.';
+  const sourceButtons=Array.isArray(c.buttons)?c.buttons:(Array.isArray(c.inline_buttons)?c.inline_buttons:[]);
+  const buttons=sourceButtons.slice(0,4).map(b=>{
+   if(typeof b==='string')return {label:b,type:'trigger',value:''};
+   const action=pick(b.action,b.type).toLowerCase();
+   return {label:pick(b.label,b.text,b.title)||'Открыть',type:['trigger','url','dice','fact'].includes(action)?action:'trigger',value:String(b.value??b.url??b.command??'')};
+  });
+  return {trigger:String(trigger).trim(),response:String(response).trim(),show_menu:c.show_in_menu!==false&&c.showInMenu!==false&&c.show_in_menu!==0,buttons};
+ }).filter(Boolean);
+ if(!normalizedCommands.length)throw new Error('Не удалось создать команды');
+ const avatar=pick(data.avatar,data.emoji)||'🤖';
+ return {name:String(name).trim().slice(0,60),username,avatar,theme_color:color,description:(pick(data.description,data.bio)||'Полезный интерактивный бот.').slice(0,180),start_message:(pick(data.start_message,data.welcome,data.startMessage)||'Привет, {user_name}! Рад тебя видеть.').slice(0,3000),ai_enabled:data.ai_enabled!==false,ai_prompt:pick(data.ai_prompt,data.system_prompt,data.prompt)||'Ты дружелюбный и полезный помощник. Отвечай по теме бота.',commands:normalizedCommands};
+}
+async function generateMagicBot(){
+ const description=$('#magicDescription').value.trim();
+ if(!description){toast('Сначала опиши идею своего бота');$('#magicDescription').focus();return}
+ const button=$('#magicGenerateBtn'),status=$('#magicStatus');
+ button.disabled=true;button.classList.add('is-loading');button.textContent='Нейросеть собирает структуру бота...';status.textContent='Это может занять несколько секунд';
+ try{
+  const raw=await askMyAI(MAGIC_BUILDER_PROMPT,description);
+  let bot;
+  try{bot=parseMagicBotJSON(raw)}catch(parseError){console.warn('Magic AI Builder returned invalid JSON:',parseError.message,raw);throw new Error('Ответ ИИ получен, но не подошёл конструктору: '+parseError.message)}
+  $('#botName').value=bot.name.slice(0,60);
+  $('#botUsername').value=bot.username;
+  $('#botDescription').value=bot.description.slice(0,180);
+  $('#botColor').value=safeColor(bot.theme_color);
+  $('#startMessage').value=bot.start_message.slice(0,3000);
+  selectedEmoji=bot.avatar.trim();
+  if(!EMOJIS.includes(selectedEmoji))EMOJIS.push(selectedEmoji);
+  renderEmoji();
+  $('#aiEnabled').checked=!!bot.ai_enabled;
+  $('#aiFields').classList.toggle('hidden',!bot.ai_enabled);
+  $('#aiPrompt').value=bot.ai_prompt;
+  commands=bot.commands;
+  renderCommands();
+  $('#directHeader').style.setProperty('--chat-color',safeColor(bot.theme_color));
+  status.textContent='Готово! Проверь поля и при необходимости отредактируй их.';
+  toast('✨ Бот создан! Все поля конструктора заполнены.');
+  $('#botName').scrollIntoView({behavior:'smooth',block:'center'});
+ }catch(e){
+  console.error('Magic AI Builder error',e);
+  const message=e.message==='Не удалось распознать ответ ИИ, попробуйте переформулировать запрос'?e.message:'Не удалось сгенерировать бота: '+(e.message||'ошибка соединения');
+  status.textContent=message;toast(message);
+ }finally{
+  button.disabled=false;button.classList.remove('is-loading');button.textContent='✨ Заполнить все поля';
+ }
+}
+async function handleUserText(text){
+ if(!activeBot||!text.trim())return;
+ appendBubble(text,'user');
+ const cmd=findCommand(text);
+ if(cmd){appendBubble(interpolate(cmd.response||'Готово!'),'bot',cmd.buttons||[]);return}
+ if(text.trim().toLowerCase()==='/start'){sendBotMessage(activeBot.start_message,true);return}
+ if(activeBot.ai_enabled){
+  try{
+   const prompt=(activeBot.ai_prompt||'Ты дружелюбный помощник.')+'\\n\\nИмя пользователя: '+userName+'. Отвечай на русском, если пользователь пишет по-русски.';
+   const answer=await askMyAI(prompt,text);
+   appendBubble(String(answer),'bot');
+  }catch(e){
+   console.warn('Cloudflare AI error',e);
+   appendBubble('ИИ временно недоступен: '+(e.message||'ошибка соединения')+'. Попробуйте позже.','bot');
+  }
+ }else appendBubble('Я пока не знаю такую команду 🤔 Используй кнопки меню или попробуй /help.','bot');
+}
+function readDirectParam(){
+ const query=new URLSearchParams(location.search).get('bot');const hash=location.hash.match(/(?:^#|&)bot=([^&]+)/);return query|| (hash?decodeURIComponent(hash[1]):null)
+}
+function showPinModal(){ $('#pinModal').classList.remove('hidden');$('#editUsername').value='';$('#editPin').value='';}
+async function verifyOwner(){
+ const username=normalizeUsername($('#editUsername').value),pin=$('#editPin').value;if(!username||!pin){toast('Заполни username и PIN');return}
+ let bot;
+ if(supabase){const {data,error}=await supabase.from('xb_bots').select('*').eq('username',username).eq('owner_pin',pin).maybeSingle();if(error){toast('Ошибка проверки PIN');return}bot=data}
+ else bot=bots.find(b=>b.username===username&&b.owner_pin===pin);
+ if(!bot){toast('Неверный username или PIN-код');return}
+ $('#pinModal').classList.add('hidden');fillBuilder(bot,pin);showTab('builder');window.scrollTo(0,0);
+}
+function init(){
+ renderEmoji();resetBuilder();
+ $$('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+ $('#createBtn').onclick=()=>{resetBuilder();showTab('builder');window.scrollTo(0,0)};
+ $('#addCommandBtn').onclick=()=>addCommand();
+ $('#magicGenerateBtn').onclick=generateMagicBot;
+ $('#aiEnabled').onchange=()=>$('#aiFields').classList.toggle('hidden',!$('#aiEnabled').checked);
+ $('#botForm').addEventListener('submit',saveBot);$('#resetFormBtn').onclick=()=>resetBuilder();
+ $('#editExistingBtn').onclick=showPinModal;$('#closePin').onclick=()=>$('#pinModal').classList.add('hidden');$('#verifyPin').onclick=verifyOwner;
+ $('#searchBots').oninput=renderBots;$('#sortBots').onchange=renderBots;
+ $('#homeBtn').onclick=()=>goHome();$('#backToStore').onclick=()=>goHome();
+ $('#chatForm').onsubmit=e=>{e.preventDefault();const input=$('#chatInput');const text=input.value;input.value='';handleUserText(text)};
+ $('#copyBotLink').onclick=async()=>{const url=new URL(location.href);url.searchParams.set('bot',activeBot.username);url.hash='';try{await navigator.clipboard.writeText(url.toString());toast('Ссылка на бота скопирована!')}catch(e){prompt('Скопируй ссылку:',url.toString())}};
+ $('#botUsername').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^a-zA-Z0-9_]/g,'').toLowerCase()});
+ $('#botColor').addEventListener('input',e=>$('#directHeader').style.setProperty('--chat-color',e.target.value));
+ window.addEventListener('popstate',()=>{const bot=readDirectParam();if(bot)openBot(bot);else goHome()});
+ loadBots().then(()=>{const direct=readDirectParam();if(direct)openBot(direct)});
+}
+init();
+})();
+</script>
+</body>
+</html>
