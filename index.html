@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090b18">
 <title>𝕏ℂ𝕆ℝ𝕋𝔼𝕏 BotForge — Vinget</title>
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#2196f3">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
 <style>
 :root{color-scheme:dark;--bg:#090b18;--panel:rgba(255,255,255,.075);--line:rgba(255,255,255,.13);--muted:#a8acc2;--text:#f7f7ff;--accent:#8b7bff;--good:#55d6a4;--danger:#ff718b;--radius:24px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 10% 0%,#28205b 0,transparent 38%),radial-gradient(ellipse at 100% 20%,#123b55 0,transparent 32%),linear-gradient(145deg,#080a16,#101326 60%,#090b18);background-attachment:fixed}
@@ -365,5 +369,12 @@ function init(){
 init();
 })();
 </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+  </script>
 </body>
 </html>
