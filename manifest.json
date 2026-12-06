@@ -1,0 +1,11 @@
+
+{
+  "name": "BotForge",
+  "short_name": "BotForge",
+  "description": "конструктор и магазин ботов",
+  "start_url": "https://artem-2436.github.io/bot",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2196f3",
+}
