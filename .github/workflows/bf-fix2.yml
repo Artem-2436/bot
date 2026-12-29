@@ -1,0 +1,22 @@
+name: bf-fix2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore CDN URL
+        run: |
+          sed -i 's#@sbClient/sbClient-js@2#@supabase/supabase-js@2#' app-1.js
+          grep -n 'cdn.jsdelivr' app-1.js
+          node --check app-1.js
+      - name: Commit fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/bf-fix2.yml
+          git add app-1.js
+          git commit -m "Restore Supabase CDN script URL"
+          git push
