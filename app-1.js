@@ -54,7 +54,7 @@ async function ensureSupabase(){
     if(!window.supabase){
       await withTimeout(new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/npm/@sbClient/sbClient-js@2';
+        script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
         script.async = true; script.onload = resolve;
         script.onerror = () => reject(new Error('Не удалось загрузить библиотеку Supabase'));
         document.head.appendChild(script);
