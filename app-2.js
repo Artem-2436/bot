@@ -311,10 +311,10 @@ async function saveBot(ev){
   if(!payload.name){ toast('Укажи название бота', 'error'); return; }
   $('#saveBotBtn').disabled = true; $('#formStatus').textContent = 'Сохраняем…';
   try {
-    if(supabase){
+    if(sbClient){
       let result;
-      if(editingBot) result = await withTimeout(supabase.from('xb_bots').update(payload).eq('id', editingBot.id).eq('owner_pin', editingBot.owner_pin).select().single(), 12000, 'Сохранение бота');
-      else result = await withTimeout(supabase.from('xb_bots').insert(payload).select().single(), 12000, 'Публикация бота');
+      if(editingBot) result = await withTimeout(sbClient.from('xb_bots').update(payload).eq('id', editingBot.id).eq('owner_pin', editingBot.owner_pin).select().single(), 12000, 'Сохранение бота');
+      else result = await withTimeout(sbClient.from('xb_bots').insert(payload).select().single(), 12000, 'Публикация бота');
       if(result.error) throw result.error;
       writeBotCache([...(bots.filter(x => normalizeUsername(x.username) !== username)), result.data]);
     } else {
@@ -346,9 +346,9 @@ async function openBot(username, opts = {}){
   if(!username){ toast('Не указан username бота', 'error'); return; }
   if($('#directView').classList.contains('hidden')) homeState = { tab:activeTab, scroll:$('#homeView').scrollTop };
   let bot = null;
-  if(supabase){
+  if(sbClient){
     try {
-      const result = await withTimeout(supabase.from('xb_bots').select('*').eq('username', username).maybeSingle(), 10000, 'Загрузка бота');
+      const result = await withTimeout(sbClient.from('xb_bots').select('*').eq('username', username).maybeSingle(), 10000, 'Загрузка бота');
       if(result.error) throw result.error;
       bot = result.data;
     } catch(error){
@@ -361,9 +361,9 @@ async function openBot(username, opts = {}){
   }
   if(!bot){ toast('Бот @' + username + ' не найден', 'error'); return; }
   activeBot = { ...bot };
-  if(supabase){
+  if(sbClient){
     try {
-      const result = await withTimeout(supabase.from('xb_bots').update({ runs_count:(Number(activeBot.runs_count) || 0) + 1 }).eq('id', activeBot.id).select().single(), 7000, 'Обновление счётчика');
+      const result = await withTimeout(sbClient.from('xb_bots').update({ runs_count:(Number(activeBot.runs_count) || 0) + 1 }).eq('id', activeBot.id).select().single(), 7000, 'Обновление счётчика');
       if(!result.error && result.data) activeBot = result.data;
     } catch(error){ console.warn('Run counter update skipped:', error); }
   } else {

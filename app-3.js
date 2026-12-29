@@ -386,9 +386,9 @@ async function verifyOwner(){
   const btn = $('#verifyPin');
   btn.disabled = true;
   try {
-    if(supabase){
+    if(sbClient){
       try {
-        const result = await withTimeout(supabase.from('xb_bots').select('*').eq('username', username).eq('owner_pin', pin).maybeSingle(), 10000, 'Проверка PIN');
+        const result = await withTimeout(sbClient.from('xb_bots').select('*').eq('username', username).eq('owner_pin', pin).maybeSingle(), 10000, 'Проверка PIN');
         if(result.error) throw result.error;
         bot = result.data;
       } catch(error){ toast('Не удалось проверить PIN: ' + (error.message || 'ошибка соединения'), 'error'); return; }

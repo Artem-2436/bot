@@ -29,7 +29,7 @@ const QUOTES = [
   'Твори так, будто всё зависит от тебя.',
   'Простое решение часто самое сильное.'
 ];
-let supabase = null, bots = [], selectedEmoji = '🤖', commands = [], editingBot = null, activeBot = null, userName = 'Гость', chatAutoFollow = true;
+let sbClient = null, bots = [], selectedEmoji = '🤖', commands = [], editingBot = null, activeBot = null, userName = 'Гость', chatAutoFollow = true;
 let favoritesOnly = false, favorites = new Set(readFavorites()), homeState = { tab: 'catalog', scroll: 0 }, activeTab = 'catalog';
 let draftTimer = null, suppressBuilderEvents = false;
 let guessState = null;
@@ -48,24 +48,24 @@ function withTimeout(promise, ms = 10000, label = 'Операция'){
 }
 async function ensureSupabase(){
   if(!configured) throw new Error('Не заданы настройки Supabase');
-  if(supabase) return supabase;
+  if(sbClient) return sbClient;
   if(supabaseLoadPromise) return supabaseLoadPromise;
   supabaseLoadPromise = (async () => {
     if(!window.supabase){
       await withTimeout(new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+        script.src = 'https://cdn.jsdelivr.net/npm/@sbClient/sbClient-js@2';
         script.async = true; script.onload = resolve;
         script.onerror = () => reject(new Error('Не удалось загрузить библиотеку Supabase'));
         document.head.appendChild(script);
       }), 8000, 'Загрузка Supabase');
     }
     if(!window.supabase?.createClient) throw new Error('Библиотека Supabase недоступна');
-    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
       global: { fetch: (url, options = {}) => fetch(url, { ...options, signal: options.signal || (typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined) }) }
     });
-    return supabase;
+    return sbClient;
   })().finally(() => { supabaseLoadPromise = null; });
   return supabaseLoadPromise;
 }
@@ -180,7 +180,7 @@ async function loadBots(){
   if(cache.length){ bots = cache; renderBots(); updateStats(); } else { renderSkeletons(); }
   try {
     await ensureSupabase();
-    const result = await withTimeout(supabase.from('xb_bots').select('*').order('runs_count', { ascending: false }), 12000, 'Загрузка каталога');
+    const result = await withTimeout(sbClient.from('xb_bots').select('*').order('runs_count', { ascending: false }), 12000, 'Загрузка каталога');
     if(result.error) throw result.error;
     bots = Array.isArray(result.data) ? result.data : [];
     writeBotCache(bots);
