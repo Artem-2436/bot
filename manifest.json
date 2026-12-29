@@ -1,23 +1,27 @@
-
 {
-  "name": "BotForge",
+  "name": "BotForge — конструктор ботов",
   "short_name": "BotForge",
-  "description": "конструктор и магазин ботов",
-  "start_url": "https://artem-2436.github.io/bot",
+  "description": "Конструктор и каталог интерактивных веб-ботов",
+  "lang": "ru",
+  "id": "./",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#2196f3",
+  "orientation": "any",
+  "background_color": "#090b18",
+  "theme_color": "#090b18",
   "icons": [
-  {
-    "src": "./Неоновый робот с блок-схемой.png",
-    "sizes": "192x192",
-    "type": "image/png"
-  },
-  {
-    "src": "./Неоновый робот BotForge.png",
-    "sizes": "512x512",
-    "type": "image/png"
-  }
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
